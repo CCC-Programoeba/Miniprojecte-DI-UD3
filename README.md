@@ -2,6 +2,110 @@
 
 Projecte docent de full-stack amb un backend Express + PostgreSQL i un frontend que l'alumnat ha d'implementar. El backend inclou alumnes, professors, mòduls, matrícules, notes, autenticació amb JWT i redireccions segons el rol.
 
+## Miniprojecte DI UD3 - Carlos Collado
+
+### Funcionalitats implementades
+
+- Inici de sessió amb autenticació JWT.
+- Redirecció segons el rol de l'usuari.
+- Consulta de mòduls, notes i comentaris de l'alumne.
+- Consulta dels alumnes per part del professor.
+- Assignació i modificació de notes i comentaris.
+- Tancament de sessió.
+- Control d'accés segons el rol.
+- Gestió d'errors amb try/catch.
+- Interfície responsive amb CSS.
+
+El frontend està implementat amb HTML, CSS i JavaScript, sense utilitzar frameworks externs.
+
+### Execució del nostre projecte
+
+Clonem el repositori:
+
+```bash
+git clone https://github.com/CCC-Programoeba/Miniprojecte-DI-UD3.git
+cd Miniprojecte-DI-UD3/backend-express
+```
+
+Preparem la configuració i instal·lem les dependències:
+
+```bash
+cp .env.example .env
+npm install
+```
+
+Arranquem PostgreSQL:
+
+```bash
+docker compose up -d db
+```
+
+Comprovem que la base de dades està funcionant:
+
+```bash
+docker compose ps
+```
+
+Arranquem el servidor Express:
+
+```bash
+npm start
+```
+
+El backend estarà disponible a:
+
+http://localhost:3000
+
+Sense tancar el servidor, obrim una altra terminal dins de backend-express i obrim VS Code:
+
+```bash
+code .
+```
+
+Obrim frontend/login.html amb Live Server i accedim a:
+
+http://localhost:5500/frontend/login.html
+
+És important utilitzar localhost en lloc de 127.0.0.1 per evitar problemes amb la cookie d'autenticació.
+
+### Usuaris de prova
+
+| Rol | Correu electrònic | Contrasenya |
+|---|---|---|
+| Alumne | alumne@escola.test | 1234 |
+| Alumne | pau@escola.test | 1234 |
+| Alumne | joan@escola.test | 1234 |
+| Professor | laura@escola.test | 1234 |
+| Professor | jordi@escola.test | 1234 |
+
+Les credencials proporcionades són exclusivament per a l'entorn de proves.
+
+### Fitxers del frontend
+
+| Fitxer | Funcionalitat |
+|---|---|
+| login.html | Formulari d'inici de sessió |
+| login.js | Autenticació i redirecció segons el rol |
+| notes.html | Interfície de l'alumne |
+| notes.js | Consulta de mòduls, notes i comentaris |
+| avaluacio.html | Interfície del professor |
+| avaluacio.js | Consulta d'alumnes i gestió de notes |
+| estils.css | Estils compartits i disseny responsive |
+
+### Repositori GitHub
+
+https://github.com/CCC-Programoeba/Miniprojecte-DI-UD3
+
+---
+
+## Documentació original del professor
+
+La documentació següent correspon al projecte original del professor.
+
+Les instruccions relatives a les branques backend i frontend-solucio i a la publicació en el repositori original no s'apliquen al nostre repositori.
+
+El comandament docker compose down -v elimina les dades persistents de PostgreSQL. Només s'ha d'utilitzar si es vol reiniciar completament la base de dades.
+
 ## Requisits
 
 - Node.js 20 o superior i npm.
