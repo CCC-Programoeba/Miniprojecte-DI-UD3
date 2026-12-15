@@ -1,0 +1,114 @@
+/* Estilos generales */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+    margin: 20px;
+}
+
+/* Titulos */
+h1 {
+    color: #245a91;
+    text-align: center;
+}
+
+/* Formulario de login */
+#formulariLogin {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 350px;
+    margin: 50px auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px #cccccc;
+}
+
+/* Campos de entrada */
+input, textarea, select {
+    padding: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-size: 15px;
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+/* Botones */
+button {
+    background-color: #245a91;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Cambiamos el color al pasar el raton */
+button:hover {
+    background-color: #183e65;
+}
+
+/* Tablas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    margin-top: 20px;
+}
+
+/* Cabecera de las tablas */
+th {
+    background-color: #245a91;
+    color: white;
+}
+
+/* Celdas */
+th, td {
+    padding: 12px;
+    border: 1px solid #dddddd;
+    text-align: left;
+}
+
+/* Alternamos el color de las filas */
+tr:nth-child(even) {
+    background-color: #eef3f8;
+}
+
+/* Campo numerico de las notas */
+input[type="number"] {
+    width: 85px;
+}
+
+/* Boton de cerrar sesion */
+#tancarSessio {
+    background-color: #666666;
+    margin-bottom: 20px;
+}
+
+/* Nombre del usuario autenticado */
+#nomAlumne, #nomProfessor {
+    font-weight: bold;
+    color: #245a91;
+}
+
+/* Adaptacion a dispositivos moviles */
+@media (max-width: 600px) {
+    body {
+        margin: 10px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    th, td {
+        padding: 8px;
+    }
+
+    textarea {
+        width: 150px;
+    }
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+    <link rel="stylesheet" href="estils.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaluació</title>
+</head>
+
+<body>
+
+    <h1>Avaluació dels alumnes</h1>
+
+    <!-- Nombre del profesor autenticado -->
+    <p id="nomProfessor"></p>
+
+    <button id="tancarSessio">Tancar sessió</button>
+
+    <!-- Desplegable para seleccionar al alumno -->
+    <label for="alumne">Alumne:</label>
+    <select id="alumne">
+        <option value="">Selecciona un alumne</option>
+    </select>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Mòdul</th>
+                <th>Nota</th>
+                <th>Comentari</th>
+                <th>Acció</th>
+            </tr>
+        </thead>
+
+        <!-- avaluacio.js rellenara la tabla -->
+        <tbody id="taulaNotes"></tbody>
+    </table>
+
+    <script src="avaluacio.js"></script>
+
+</body>
+
+</html>
