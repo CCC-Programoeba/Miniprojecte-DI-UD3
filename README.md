@@ -20,33 +20,81 @@ El frontend està implementat amb HTML, CSS i JavaScript, sense utilitzar framew
 
 ### Execució del nostre projecte
 
-Clonem el repositori:
+#### 1. Requisits previs
+
+- Node.js 20 o superior.
+- npm.
+- Docker i Docker Compose.
+- Visual Studio Code.
+- Extensió Live Server de Visual Studio Code.
+- Git (opcional, si es vol clonar el repositori).
+
+Docker ha d'estar en funcionament abans d'executar el projecte.
+
+Els ports 3000, 5432 i 5500 han d'estar disponibles.
+
+#### 2. Descàrrega del projecte
+
+Tenim dues opcions:
+
+**Opció A: descarregar el ZIP**
+
+Accedim al repositori:
+
+https://github.com/CCC-Programoeba/Miniprojecte-DI-UD3
+
+Premem Code > Download ZIP i descomprimim el fitxer.
+
+**Opció B: clonar el repositori**
 
 ```bash
 git clone https://github.com/CCC-Programoeba/Miniprojecte-DI-UD3.git
-cd Miniprojecte-DI-UD3/backend-express
 ```
 
-Preparem la configuració i instal·lem les dependències:
+#### 3. Obrir el projecte
+
+Obrim Visual Studio Code i seleccionem:
+
+File > Open Folder
+
+Seleccionem la carpeta `backend-express` que es troba
+dins del projecte descarregat.
+
+Obrim una terminal des de Visual Studio Code:
+
+Terminal > New Terminal
+
+#### 4. Configuració i instal·lació de dependències
+
+Des de la terminal, dins de `backend-express`, executem:
 
 ```bash
 cp .env.example .env
 npm install
 ```
 
-Arranquem PostgreSQL:
+El fitxer `.env` conté les variables necessàries per a la
+connexió amb PostgreSQL i l'autenticació dels usuaris.
+
+#### 5. Arrancar la base de dades
 
 ```bash
 docker compose up -d db
 ```
 
-Comprovem que la base de dades està funcionant:
+Comprovem el seu estat:
 
 ```bash
 docker compose ps
 ```
 
-Arranquem el servidor Express:
+Esperem fins que el contenidor aparega com a `healthy`.
+
+La primera vegada, Docker descarrega PostgreSQL 17 i
+executa automàticament `db/init/01-init.sql`, creant les
+taules i les dades de prova.
+
+#### 6. Arrancar el backend
 
 ```bash
 npm start
@@ -56,17 +104,54 @@ El backend estarà disponible a:
 
 http://localhost:3000
 
-Sense tancar el servidor, obrim una altra terminal dins de backend-express i obrim VS Code:
+Deixem aquesta terminal oberta.
 
-```bash
-code .
-```
+#### 7. Arrancar el frontend
 
-Obrim frontend/login.html amb Live Server i accedim a:
+Des de l'explorador de fitxers de Visual Studio Code,
+obrim la carpeta `frontend`.
+
+Fem clic amb el botó dret sobre `login.html` i seleccionem
+Open with Live Server.
+
+Accedim des del navegador a:
 
 http://localhost:5500/frontend/login.html
 
-És important utilitzar localhost en lloc de 127.0.0.1 per evitar problemes amb la cookie d'autenticació.
+Cal accedir al frontend mitjançant `localhost` i no
+`127.0.0.1`, ja que el backend també utilitza `localhost`.
+Si s'utilitzen adreces diferents, el navegador pot bloquejar
+la cookie d'autenticació a causa de la política de seguretat
+SameSite, impedint mantindre la sessió iniciada.
+
+#### 8. Tornar a executar el projecte
+
+Una vegada instal·lat i configurat el projecte, no cal
+repetir els passos d'instal·lació.
+
+Des de la carpeta `backend-express`, executem:
+
+```bash
+docker compose up -d db
+npm start
+```
+
+Obrim novament `frontend/login.html` amb Live Server.
+
+#### 9. Aturar el projecte
+
+Aturem el backend amb Ctrl+C des de la terminal.
+
+Aturem Live Server des de Visual Studio Code.
+
+Aturem PostgreSQL:
+
+```bash
+docker compose stop db
+```
+
+Les dades de PostgreSQL es mantenen per a la pròxima
+execució del projecte.
 
 ### Usuaris de prova
 
@@ -96,114 +181,3 @@ Les credencials proporcionades són exclusivament per a l'entorn de proves.
 
 https://github.com/CCC-Programoeba/Miniprojecte-DI-UD3
 
----
-
-## Documentació original del professor
-
-La documentació següent correspon al projecte original del professor.
-
-Les instruccions relatives a les branques backend i frontend-solucio i a la publicació en el repositori original no s'apliquen al nostre repositori.
-
-El comandament docker compose down -v elimina les dades persistents de PostgreSQL. Només s'ha d'utilitzar si es vol reiniciar completament la base de dades.
-
-## Requisits
-
-- Node.js 20 o superior i npm.
-- Docker i Docker Compose per a PostgreSQL 17. També es pot fer servir una instància PostgreSQL pròpia.
-- VS Code amb l'extensió Live Server per al frontend.
-
-## Posada en marxa
-
-Des de la carpeta on has descomprimit el projecte, copia el fitxer de configuració i ajusta'l si cal:
-
-```bash
-cp backend-express/.env.example backend-express/.env
-```
-
-Instal·la dependències, arrenca la base de dades i el servidor:
-
-```bash
-cd backend-express
-npm install
-docker compose up -d db
-npm start
-```
-
-El servidor queda a `http://localhost:3000`. En una base de dades nova, Docker executa automàticament `db/init/01-init.sql`, que crea les taules i les dades de prova. Si ja tens un volum amb dades, aplica l'script manualment:
-
-```bash
-docker compose exec -T db psql -v ON_ERROR_STOP=1 -U postgres -d escola < db/init/01-init.sql
-```
-
-Per reiniciar la base de dades des de zero:
-
-```bash
-docker compose down -v
-docker compose up -d db
-```
-
-El fitxer `.env` no es puja a Git. La variable `FRONTEND_URL` ha de coincidir amb l'URL on serveixis el frontend; per defecte és `http://localhost:5500/frontend`.
-
-## Frontend     IGNORAR PARA EL EJERCICIO DE DI ÉSTE, DE MOMENTO AL MENOS
-
-A la rama `backend`, l'alumnat ha de crear els fitxers `frontend/login.html`, `frontend/notes.html` i `frontend/avaluacio.html`, o els que decideixi, i fer-hi peticions a l'API.
-
-A la rama `frontend-solucio` hi ha una solució completa:
-
-```bash
-git checkout frontend-solucio
-```
-
-Obre `frontend/login.html` amb Live Server de manera que l'URL sigui `http://localhost:5500/frontend/login.html`. Si el teu Live Server serveix la carpeta `frontend/` com a arrel, canvia `FRONTEND_URL` a `http://localhost:5500`.
-
-## Usuaris de prova
-
-Contrasenya per a tots: `1234`.
-
-- Alumnes: `alumne@escola.test`, `pau@escola.test`, `joan@escola.test`.
-- Professors: `laura@escola.test`, `jordi@escola.test`.
-
-En fer login amb l'API, la resposta inclou el token JWT, el perfil i la pàgina de destinació segons el rol. També hi ha redireccions des del backend: `POST /auth/login`, `GET /panel`, `GET /login` i `GET /logout`.
-
-## API
-
-Públiques:
-
-- `GET /`
-- `GET /alumnes`, `GET /alumnes/:id`, `POST /alumnes`
-- `GET /cursos`
-
-Autenticació:
-
-- `POST /api/auth/login`
-- `GET /api/auth/me`
-- `POST /api/auth/logout`
-
-Protegides amb `Authorization: Bearer <token>` o amb la cookie `token`:
-
-- `GET /api/moduls`: mòduls de l'usuari autenticat.
-- `GET /api/notes/me`: notes de l'alumne o notes assignades pel professor.
-- `GET /api/notes/me/alumnes`: alumnes del professor.
-- `GET /api/notes/alumnes/:id`: notes d'un alumne; un alumne només pot veure les seues.
-- `PUT /api/notes/alumnes/:alumneId/moduls/:modulId`: puntuar amb `{ "valor": 8.5, "comentari": "..." }`.
-
-## Estructura
-
-- `backend-express/db/init/01-init.sql`: esquema i dades de prova.
-- `backend-express/src/routes`: rutes HTTP.
-- `backend-express/src/controllers`, `services`, `models`, `views`: separació per capes.
-- `backend-express/src/middlewares/auth.middleware.js`: autenticació, autorització i redireccions.
-- `backend-express/src/utils/jwt.js`: signatura i verificació de JWT.
-- `backend-express/peticions.http`: exemples de peticions.
-
-## Publicar a GitHub
-
-Si ja tens el repositori clonat i vols pujar les dues rames:
-
-```bash
-git remote add origin https://github.com/ferrancunyatEljust/fullstack_intitut.git
-git push -u origin backend
-git push -u origin frontend-solucio
-```
-
-Si el repositori encara no existeix, crea'l buit a GitHub i executa els mateixos comandos després de fer els commits locals.
